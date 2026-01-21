@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Vacances Scolaires</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --blue: #3b82f6;
+            --dark: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: var(--dark);
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #a855f7);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -3;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: -2;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--pink);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--purple);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(40px, 40px) scale(1.05); }
+        }
+
+        /* Stars/particles */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Main container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Title with glow effect */
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #f0abfc 50%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            text-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Zone badge */
+        .zone-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .zone-badge::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main card with 3D holographic effect */
+        .countdown-card-wrapper {
+            perspective: 1000px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .countdown-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(30px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow:
+                0 25px 50px -12px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,255,255,0.1) inset,
+                0 -20px 40px -20px rgba(255,255,255,0.1) inset;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease-out;
+            text-align: center;
+            --shine-x: 50%;
+            --shine-y: 50%;
+            will-change: transform;
+        }
+
+        .countdown-card-wrapper {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .countdown-card:hover,
+        .countdown-card.is-hovering {
+            box-shadow:
+                0 35px 60px -15px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(255,255,255,0.2) inset,
+                0 -20px 40px -20px rgba(255,255,255,0.15) inset;
+        }
+
+        /* Holographic shine overlay */
+        .countdown-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                circle at var(--shine-x) var(--shine-y),
+                rgba(255,255,255,0.3) 0%,
+                rgba(255,255,255,0.1) 20%,
+                transparent 50%
+            );
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .countdown-card:hover::before,
+        .countdown-card.touch-active::before,
+        .countdown-card.is-hovering::before {
+            opacity: 1;
+        }
+
+        /* Rainbow holographic effect */
+        .countdown-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                125deg,
+                rgba(255, 0, 0, 0.1) 0%,
+                rgba(255, 154, 0, 0.1) 10%,
+                rgba(208, 222, 33, 0.1) 20%,
+                rgba(79, 220, 74, 0.1) 30%,
+                rgba(63, 218, 216, 0.1) 40%,
+                rgba(47, 201, 226, 0.1) 50%,
+                rgba(28, 127, 238, 0.1) 60%,
+                rgba(95, 21, 242, 0.1) 70%,
+                rgba(186, 12, 248, 0.1) 80%,
+                rgba(251, 7, 217, 0.1) 90%,
+                rgba(255, 0, 0, 0.1) 100%
+            );
+            background-size: 200% 200%;
+            background-position: var(--shine-x) var(--shine-y);
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 40px;
+            opacity: 0;
+            mix-blend-mode: overlay;
+            transition: opacity 0.3s ease;
+        }
+
+        .countdown-card:hover::after,
+        .countdown-card.touch-active::after,
+        .countdown-card.is-hovering::after {
+            opacity: 1;
+        }
+
+        .countdown-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Emoji with bounce and glow */
+        .emoji-container {
+            position: relative;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emoji {
+            font-size: 6rem;
+            display: block;
+            animation: megaBounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255,255,255,0.5));
+            text-align: center;
+        }
+
+        .emoji-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,230,109,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: glowPulse 2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes megaBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(-5deg); }
+            75% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
+        }
+
+        /* Vacation name */
+        .vacation-name {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .vacation-dates {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* Countdown grid */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .countdown-item {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            padding: 20px 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink), var(--purple), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+        }
+
+        .countdown-item:hover::before {
+            opacity: 1;
+        }
+
+        .countdown-number {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .countdown-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Status message */
+        .status-message-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .status-message {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(78,205,196,0.2) 0%, rgba(168,85,247,0.2) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .status-message.vacation {
+            background: linear-gradient(135deg, rgba(34,197,94,0.3) 0%, rgba(78,205,196,0.3) 100%);
+        }
+
+        /* Next vacations list */
+        .next-vacations {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .next-vacations h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .vacation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vacation-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .vacation-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(10px);
+        }
+
+        .vacation-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .vacation-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .vacation-item-dates {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+        }
+
+        .vacation-item-days {
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, var(--secondary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+
+        /* Zone info button */
+        .zone-badge-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            width: 100%;
+        }
+
+        .zone-badge {
+            margin-bottom: 0;
+            cursor: pointer;
+            animation: none;
+        }
+
+        .zone-info-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .zone-info-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.1);
+        }
+
+        /* Modal overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(45, 45, 80, 0.98) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 320px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h4 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,107,107,0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 10px;
+        }
+
+        .modal-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-body strong {
+            color: var(--accent);
+        }
+
+        .modal-body .academies {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        /* Zone selector */
+        .zone-selector {
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .zone-selector select {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 50px;
+        }
+
+        .zone-selector select:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .zone-selector select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(168,85,247,0.5);
+        }
+
+        .zone-selector select option {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Loader */
+        .loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .loader-ring::before,
+        .loader-ring::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .loader-ring::before {
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: var(--pink);
+            border-right-color: var(--purple);
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-ring::after {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border: 4px solid transparent;
+            border-bottom-color: var(--secondary);
+            border-left-color: var(--accent);
+            animation: spin 0.8s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Error card */
+        .error-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(30px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255,107,107,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .error-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .error-card p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168,85,247,0.4);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--pink);
+        }
+
+        /* Confetti animation for vacation mode */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            animation: confettiFall 5s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 500px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 10px;
+                min-height: 100vh;
+                min-height: 100dvh;
+                justify-content: flex-start;
+                padding-top: 15px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+                margin-bottom: 5px;
+            }
+
+            .zone-badge-container {
+                margin-bottom: 10px;
+            }
+
+            .zone-badge {
+                padding: 6px 15px;
+                font-size: 0.8rem;
+            }
+
+            .zone-info-btn {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+
+            .countdown-card {
+                padding: 20px 15px;
+                border-radius: 25px;
+            }
+
+            .emoji-container {
+                margin-bottom: 10px;
+            }
+
+            .emoji {
+                font-size: 3rem;
+            }
+
+            .emoji-glow {
+                width: 80px;
+                height: 80px;
+            }
+
+            .vacation-name {
+                font-size: 1.1rem;
+                margin-bottom: 3px;
+            }
+
+            .vacation-dates {
+                font-size: 0.8rem;
+                margin-bottom: 15px;
+            }
+
+            .countdown-grid {
+                gap: 6px;
+                margin-bottom: 15px;
+            }
+
+            .countdown-item {
+                padding: 10px 5px;
+                border-radius: 12px;
+            }
+
+            .countdown-number {
+                font-size: 1.6rem;
+            }
+
+            .countdown-label {
+                font-size: 0.5rem;
+                letter-spacing: 1px;
+                margin-top: 4px;
+            }
+
+            .status-message {
+                font-size: 0.85rem;
+                padding: 10px 20px;
+            }
+
+            .next-vacations {
+                margin-top: 15px;
+            }
+
+            .next-vacations h3 {
+                font-size: 0.7rem;
+                margin-bottom: 8px;
+            }
+
+            .vacation-list {
+                gap: 6px;
+            }
+
+            .vacation-item {
+                padding: 10px 12px;
+                border-radius: 10px;
+            }
+
+            .vacation-item-name {
+                font-size: 0.8rem;
+            }
+
+            .vacation-item-dates {
+                font-size: 0.65rem;
+            }
+
+            .vacation-item-days {
+                font-size: 0.8rem;
+            }
+
+            .zone-selector {
+                margin-top: 15px;
+            }
+
+            .zone-selector select {
+                padding: 10px 40px 10px 20px;
+                font-size: 0.85rem;
+            }
+
+            footer {
+                margin-top: 15px;
+                font-size: 0.7rem;
+            }
+
+            .blob {
+                filter: blur(60px);
+            }
+
+            .blob-1 { width: 200px; height: 200px; }
+            .blob-2 { width: 150px; height: 150px; }
+            .blob-3 { width: 120px; height: 120px; }
+
+            .modal-content {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .modal-header h4 {
+                font-size: 1rem;
+            }
+
+            .modal-body p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Extra small screens (iPhone SE, etc.) */
+        @media (max-width: 375px) {
+            .container {
+                padding: 8px;
+                padding-top: 10px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .countdown-card {
+                padding: 15px 12px;
+            }
+
+            .emoji {
+                font-size: 2.5rem;
+            }
+
+            .vacation-name {
+                font-size: 1rem;
+            }
+
+            .countdown-number {
+                font-size: 1.4rem;
+            }
+
+            .countdown-label {
+                font-size: 0.45rem;
+            }
+
+            .status-message {
+                font-size: 0.75rem;
+                padding: 8px 15px;
+            }
+
+            .next-vacations {
+                margin-top: 10px;
+            }
+
+            .vacation-item {
+                padding: 8px 10px;
+            }
+        }
+
+        /* Hover effects for touch devices */
+        @media (hover: none) {
+            .countdown-item:hover {
+                transform: none;
+            }
+            .vacation-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="stars" id="stars"></div>
+    <div class="confetti" id="confetti"></div>
+
+    <!-- Modal pour les infos de zone -->
+    <div class="modal-overlay" id="zoneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalTitle">Zone</h4>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Countdown Vacances</h1>
+
+        <div id="app">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <p class="loader-text">Localisation en cours...</p>
+            </div>
+        </div>
+
+        <footer>
+            Challenge <a href="https://devchallenges.yoandev.co/challenge/2026-week-03/" target="_blank">#2026-WEEK-03</a>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Generate confetti for vacation mode
+        function generateConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            confettiContainer.innerHTML = '';
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a855f7', '#ec4899', '#3b82f6'];
+            const numberOfPieces = 50;
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 5 + 's';
+                piece.style.animationDuration = (3 + Math.random() * 4) + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.width = (5 + Math.random() * 10) + 'px';
+                piece.style.height = (5 + Math.random() * 10) + 'px';
+                confettiContainer.appendChild(piece);
+            }
+        }
+
+        // Configuration des zones académiques par département
+        const ZONES_PAR_DEPARTEMENT = {
+            // Zone A
+            '25': 'A', '39': 'A', '70': 'A', '90': 'A',
+            '24': 'A', '33': 'A', '40': 'A', '47': 'A', '64': 'A',
+            '03': 'A', '15': 'A', '43': 'A', '63': 'A',
+            '21': 'A', '58': 'A', '71': 'A', '89': 'A',
+            '07': 'A', '26': 'A', '38': 'A', '73': 'A', '74': 'A',
+            '19': 'A', '23': 'A', '87': 'A',
+            '01': 'A', '42': 'A', '69': 'A',
+            '16': 'A', '17': 'A', '79': 'A', '86': 'A',
+
+            // Zone B
+            '04': 'B', '05': 'B', '13': 'B', '84': 'B',
+            '02': 'B', '60': 'B', '80': 'B',
+            '59': 'B', '62': 'B',
+            '54': 'B', '55': 'B', '57': 'B', '88': 'B',
+            '44': 'B', '49': 'B', '53': 'B', '72': 'B', '85': 'B',
+            '06': 'B', '83': 'B',
+            '18': 'B', '28': 'B', '36': 'B', '37': 'B', '41': 'B', '45': 'B',
+            '08': 'B', '10': 'B', '51': 'B', '52': 'B',
+            '22': 'B', '29': 'B', '35': 'B', '56': 'B',
+            '27': 'B', '76': 'B',
+            '67': 'B', '68': 'B',
+
+            // Zone C
+            '93': 'C', '94': 'C', '77': 'C',
+            '11': 'C', '30': 'C', '34': 'C', '48': 'C', '66': 'C',
+            '75': 'C',
+            '09': 'C', '12': 'C', '31': 'C', '32': 'C', '46': 'C', '65': 'C', '81': 'C', '82': 'C',
+            '78': 'C', '91': 'C', '92': 'C', '95': 'C',
+
+            // Corse
+            '2A': 'Corse', '2B': 'Corse', '20': 'Corse'
+        };
+
+        const API_BASE = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records';
+
+        // Informations sur les zones académiques
+        const ZONES_INFO = {
+            'A': {
+                name: 'Zone A',
+                academies: 'Besançon, Bordeaux, Clermont-Ferrand, Dijon, Grenoble, Limoges, Lyon, Poitiers',
+                regions: 'Bourgogne-Franche-Comté, Nouvelle-Aquitaine (sud), Auvergne-Rhône-Alpes'
+            },
+            'B': {
+                name: 'Zone B',
+                academies: 'Aix-Marseille, Amiens, Lille, Nancy-Metz, Nantes, Nice, Orléans-Tours, Reims, Rennes, Rouen, Strasbourg',
+                regions: 'Hauts-de-France, Grand Est, Bretagne, Pays de la Loire, Normandie, Centre-Val de Loire, Provence-Alpes-Côte d\'Azur'
+            },
+            'C': {
+                name: 'Zone C',
+                academies: 'Créteil, Montpellier, Paris, Toulouse, Versailles',
+                regions: 'Île-de-France, Occitanie'
+            },
+            'Corse': {
+                name: 'Corse',
+                academies: 'Académie de Corse',
+                regions: 'Corse (2A, 2B)'
+            },
+            'Guadeloupe': {
+                name: 'Guadeloupe',
+                academies: 'Académie de Guadeloupe',
+                regions: 'Guadeloupe, Saint-Martin, Saint-Barthélemy'
+            },
+            'Martinique': {
+                name: 'Martinique',
+                academies: 'Académie de Martinique',
+                regions: 'Martinique'
+            },
+            'Guyane': {
+                name: 'Guyane',
+                academies: 'Académie de Guyane',
+                regions: 'Guyane française'
+            },
+            'Réunion': {
+                name: 'La Réunion',
+                academies: 'Académie de La Réunion',
+                regions: 'La Réunion'
+            },
+            'Mayotte': {
+                name: 'Mayotte',
+                academies: 'Académie de Mayotte',
+                regions: 'Mayotte'
+            },
+            'Nouvelle Calédonie': {
+                name: 'Nouvelle-Calédonie',
+                academies: 'Vice-rectorat de Nouvelle-Calédonie',
+                regions: 'Nouvelle-Calédonie'
+            },
+            'Polynésie': {
+                name: 'Polynésie française',
+                academies: 'Vice-rectorat de Polynésie française',
+                regions: 'Polynésie française'
+            },
+            'Wallis et Futuna': {
+                name: 'Wallis-et-Futuna',
+                academies: 'Vice-rectorat de Wallis-et-Futuna',
+                regions: 'Wallis-et-Futuna'
+            },
+            'Saint Pierre et Miquelon': {
+                name: 'Saint-Pierre-et-Miquelon',
+                academies: 'Service de l\'éducation de SPM',
+                regions: 'Saint-Pierre-et-Miquelon'
+            }
+        };
+
+        let currentZone = 'C';
+        let vacationsData = [];
+        let isOnVacationMode = false;
+
+        function getCurrentSchoolYear() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            if (month >= 8) {
+                return `${year}-${year + 1}`;
+            } else {
+                return `${year - 1}-${year}`;
+            }
+        }
+
+        async function reverseGeocode(lat, lon) {
+            try {
+                const response = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`,
+                    { headers: { 'Accept-Language': 'fr' } }
+                );
+                const data = await response.json();
+                return data.address;
+            } catch (error) {
+                console.error('Erreur géocodage:', error);
+                return null;
+            }
+        }
+
+        function getZoneFromAddress(address) {
+            if (!address) return 'C';
+
+            let deptCode = null;
+
+            if (address.postcode) {
+                deptCode = address.postcode.substring(0, 2);
+                if (deptCode === '20') {
+                    const fullCode = address.postcode.substring(0, 3);
+                    if (fullCode >= '201' && fullCode <= '209') deptCode = '2A';
+                    else deptCode = '2B';
+                }
+            }
+
+            if (deptCode && ZONES_PAR_DEPARTEMENT[deptCode]) {
+                return ZONES_PAR_DEPARTEMENT[deptCode];
+            }
+
+            return 'C';
+        }
+
+        // Dédupliquer les vacances par description (l'API retourne des doublons par académie)
+        function deduplicateVacations(vacations) {
+            const seen = new Map();
+            return vacations.filter(v => {
+                const key = v.description;
+                if (seen.has(key)) {
+                    return false;
+                }
+                seen.set(key, true);
+                return true;
+            });
+        }
+
+        async function fetchVacations(zone) {
+            const schoolYear = getCurrentSchoolYear();
+
+            // Pour les zones métropolitaines (A, B, C), le format est "Zone X"
+            // Pour les DOM-TOM et la Corse, c'est directement le nom
+            const isMetro = ['A', 'B', 'C'].includes(zone);
+            const zoneFilter = isMetro ? `Zone ${zone}` : zone;
+
+            const params = new URLSearchParams({
+                limit: 100,
+                where: `zones = "${zoneFilter}" AND annee_scolaire = "${schoolYear}"`,
+                order_by: 'start_date'
+            });
+
+            try {
+                const response = await fetch(`${API_BASE}?${params}`);
+                const data = await response.json();
+                const results = data.results || [];
+                // Dédupliquer les résultats
+                return deduplicateVacations(results);
+            } catch (error) {
+                console.error('Erreur API:', error);
+                return [];
+            }
+        }
+
+        // Ouvrir la modal avec les infos de zone
+        function openZoneModal(zone) {
+            const zoneInfo = ZONES_INFO[zone] || ZONES_INFO['C'];
+            const modal = document.getElementById('zoneModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = zoneInfo.name;
+            modalBody.innerHTML = `
+                <p><strong>Régions :</strong> ${zoneInfo.regions}</p>
+                <p class="academies"><strong>Académies :</strong> ${zoneInfo.academies}</p>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Fermer la modal
+        function closeModal() {
+            const modal = document.getElementById('zoneModal');
+            modal.classList.remove('active');
+        }
+
+        // Fermer modal si clic sur l'overlay
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'zoneModal') {
+                closeModal();
+            }
+        });
+
+        // Fermer modal avec Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // === EFFET HOLOGRAPHIQUE CARTE SHINY ===
+
+        function initHolographicEffects() {
+            // Cette fonction sera appelée après chaque render
+            // Les event listeners globaux sont définis une seule fois ci-dessous
+        }
+
+        // Event listeners globaux (définis une seule fois au chargement)
+        (function setupHolographicEffects() {
+            // Effet tilt au mouvement de souris (desktop) - sur toute la page
+            document.addEventListener('mousemove', function(e) {
+                const card = document.querySelector('.countdown-card');
+                if (!card) return;
+
+                // Position de la souris par rapport au centre de la fenêtre
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+
+                // Calcul de la rotation (max 5 degrés - effet subtil)
+                const rotateY = ((e.clientX - centerX) / centerX) * 5;
+                const rotateX = ((e.clientY - centerY) / centerY) * -5;
+
+                // Position du reflet basée sur la position de la souris dans la fenêtre
+                const shineX = (e.clientX / window.innerWidth) * 100;
+                const shineY = (e.clientY / window.innerHeight) * 100;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                card.style.setProperty('--shine-x', shineX + '%');
+                card.style.setProperty('--shine-y', shineY + '%');
+                card.classList.add('is-hovering');
+            });
+
+            // Quand la souris quitte la fenêtre, reset
+            document.addEventListener('mouseleave', function() {
+                const card = document.querySelector('.countdown-card');
+                if (card) {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                    card.style.setProperty('--shine-x', '50%');
+                    card.style.setProperty('--shine-y', '50%');
+                    card.classList.remove('is-hovering');
+                }
+            });
+
+            // Gyroscope pour mobile
+            if (window.DeviceOrientationEvent) {
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    document.addEventListener('touchstart', async function requestGyro() {
+                        try {
+                            const permission = await DeviceOrientationEvent.requestPermission();
+                            if (permission === 'granted') {
+                                enableGyroscope();
+                            }
+                        } catch (e) {}
+                        document.removeEventListener('touchstart', requestGyro);
+                    }, { once: true });
+                } else {
+                    enableGyroscope();
+                }
+            }
+
+            function enableGyroscope() {
+                window.addEventListener('deviceorientation', function(e) {
+                    const card = document.querySelector('.countdown-card');
+                    if (!card) return;
+
+                    let beta = Math.max(-45, Math.min(45, e.beta || 0));
+                    let gamma = Math.max(-45, Math.min(45, e.gamma || 0));
+
+                    // Effet subtil (max 5 degrés)
+                    const rotateX = (beta / 45) * -5;
+                    const rotateY = (gamma / 45) * 5;
+                    const shineX = 50 + (gamma / 45) * 50;
+                    const shineY = 50 + (beta / 45) * 50;
+
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    card.style.setProperty('--shine-x', shineX + '%');
+                    card.style.setProperty('--shine-y', shineY + '%');
+                    card.classList.add('touch-active');
+                });
+            }
+
+            // Touch fallback
+            document.addEventListener('touchstart', function() {
+                const card = document.querySelector('.countdown-card');
+                if (card) card.classList.add('touch-active');
+            });
+
+            document.addEventListener('touchend', function() {
+                const card = document.querySelector('.countdown-card');
+                if (card) {
+                    card.classList.remove('touch-active');
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                    card.style.setProperty('--shine-x', '50%');
+                    card.style.setProperty('--shine-y', '50%');
+                }
+            });
+        })();
+
+        function getTimeRemaining(targetDate) {
+            const now = new Date();
+            const target = new Date(targetDate);
+            const diff = target - now;
+
+            if (diff <= 0) return null;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            return { days, hours, minutes, seconds, total: diff };
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function findCurrentOrNextVacation(vacations) {
+            const now = new Date();
+
+            for (const vac of vacations) {
+                const start = new Date(vac.start_date);
+                const end = new Date(vac.end_date);
+
+                if (now >= start && now <= end) {
+                    return {
+                        vacation: vac,
+                        isOnVacation: true,
+                        targetDate: vac.end_date
+                    };
+                }
+
+                if (now < start) {
+                    return {
+                        vacation: vac,
+                        isOnVacation: false,
+                        targetDate: vac.start_date
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        function getUpcomingVacations(vacations, limit = 3) {
+            const now = new Date();
+            return vacations
+                .filter(v => new Date(v.start_date) > now)
+                .slice(0, limit);
+        }
+
+        function formatShortDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'short'
+            });
+        }
+
+        function render(zone, vacationInfo, upcomingVacations) {
+            const app = document.getElementById('app');
+            const zoneInfo = ZONES_INFO[zone] || ZONES_INFO['C'];
+
+            if (!vacationInfo) {
+                app.innerHTML = `
+                    <div class="error-card">
+                        <h2>Oups !</h2>
+                        <p>Impossible de récupérer les données du calendrier scolaire.</p>
+                        <button class="btn" onclick="init()">Réessayer</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const { vacation, isOnVacation, targetDate } = vacationInfo;
+            const time = getTimeRemaining(targetDate);
+
+            // Handle confetti for vacation mode
+            if (isOnVacation && !isOnVacationMode) {
+                isOnVacationMode = true;
+                generateConfetti();
+            } else if (!isOnVacation) {
+                isOnVacationMode = false;
+                document.getElementById('confetti').innerHTML = '';
+            }
+
+            const emoji = isOnVacation ? '🏖️' : '🎯';
+            const statusClass = isOnVacation ? 'vacation' : '';
+            const statusText = isOnVacation
+                ? '🎉 Profitez bien de vos vacances !'
+                : '💪 Courage, ça arrive !';
+
+            const countdownTitle = isOnVacation
+                ? `${vacation.description}`
+                : `${vacation.description}`;
+
+            const dateRange = isOnVacation
+                ? `Reprise le ${formatDate(vacation.end_date)}`
+                : `Du ${formatDate(vacation.start_date)} au ${formatDate(vacation.end_date)}`;
+
+            // Filtrer les prochaines vacances pour exclure celle en cours
+            let upcomingHTML = '';
+            const filteredUpcoming = upcomingVacations.filter(v => v.description !== vacation.description);
+
+            if (filteredUpcoming.length > 0) {
+                upcomingHTML = `
+                    <div class="next-vacations">
+                        <h3>Prochaines vacances</h3>
+                        <div class="vacation-list">
+                            ${filteredUpcoming.slice(0, 3).map(v => {
+                                const daysUntil = Math.ceil((new Date(v.start_date) - new Date()) / (1000 * 60 * 60 * 24));
+                                const startShort = formatShortDate(v.start_date);
+                                const endShort = formatShortDate(v.end_date);
+                                return `
+                                    <div class="vacation-item">
+                                        <div class="vacation-item-info">
+                                            <span class="vacation-item-name">${v.description}</span>
+                                            <span class="vacation-item-dates">${startShort} - ${endShort}</span>
+                                        </div>
+                                        <span class="vacation-item-days">J-${daysUntil}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Nom d'affichage de la zone
+            const zoneDisplayName = ['A', 'B', 'C'].includes(zone) ? `Zone ${zone}` : zoneInfo.name;
+
+            app.innerHTML = `
+                <div class="zone-badge-container">
+                    <div class="zone-badge">
+                        ${zoneDisplayName}
+                        <button class="zone-info-btn" onclick="openZoneModal('${zone}')">?</button>
+                    </div>
+                </div>
+
+                <div class="countdown-card-wrapper">
+                    <div class="countdown-card">
+                        <div class="emoji-container">
+                            <div class="emoji-glow"></div>
+                            <span class="emoji">${emoji}</span>
+                        </div>
+                        <div class="vacation-name">${countdownTitle}</div>
+                        <div class="vacation-dates">${dateRange}</div>
+
+                        <div class="countdown-grid">
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="days">${time ? time.days : 0}</div>
+                                <div class="countdown-label">Jours</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="hours">${time ? time.hours : 0}</div>
+                                <div class="countdown-label">Heures</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="minutes">${time ? time.minutes : 0}</div>
+                                <div class="countdown-label">Minutes</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="seconds">${time ? time.seconds : 0}</div>
+                                <div class="countdown-label">Secondes</div>
+                            </div>
+                        </div>
+
+                        <div class="status-message-wrapper">
+                            <div class="status-message ${statusClass}">${statusText}</div>
+                        </div>
+
+                        ${upcomingHTML}
+                    </div>
+                </div>
+
+                <div class="zone-selector">
+                    <select id="zoneSelect" onchange="changeZone(this.value)">
+                        <optgroup label="Métropole">
+                            <option value="A" ${zone === 'A' ? 'selected' : ''}>Zone A</option>
+                            <option value="B" ${zone === 'B' ? 'selected' : ''}>Zone B</option>
+                            <option value="C" ${zone === 'C' ? 'selected' : ''}>Zone C</option>
+                            <option value="Corse" ${zone === 'Corse' ? 'selected' : ''}>Corse</option>
+                        </optgroup>
+                        <optgroup label="Outre-mer">
+                            <option value="Guadeloupe" ${zone === 'Guadeloupe' ? 'selected' : ''}>Guadeloupe</option>
+                            <option value="Martinique" ${zone === 'Martinique' ? 'selected' : ''}>Martinique</option>
+                            <option value="Guyane" ${zone === 'Guyane' ? 'selected' : ''}>Guyane</option>
+                            <option value="Réunion" ${zone === 'Réunion' ? 'selected' : ''}>La Réunion</option>
+                            <option value="Mayotte" ${zone === 'Mayotte' ? 'selected' : ''}>Mayotte</option>
+                            <option value="Nouvelle Calédonie" ${zone === 'Nouvelle Calédonie' ? 'selected' : ''}>Nouvelle-Calédonie</option>
+                            <option value="Polynésie" ${zone === 'Polynésie' ? 'selected' : ''}>Polynésie française</option>
+                            <option value="Wallis et Futuna" ${zone === 'Wallis et Futuna' ? 'selected' : ''}>Wallis-et-Futuna</option>
+                            <option value="Saint Pierre et Miquelon" ${zone === 'Saint Pierre et Miquelon' ? 'selected' : ''}>Saint-Pierre-et-Miquelon</option>
+                        </optgroup>
+                    </select>
+                </div>
+            `;
+
+            startCountdown(targetDate);
+
+            // Initialiser l'effet holographique
+            setTimeout(initHolographicEffects, 100);
+        }
+
+        let countdownInterval = null;
+
+        function startCountdown(targetDate) {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            countdownInterval = setInterval(() => {
+                const time = getTimeRemaining(targetDate);
+
+                if (!time) {
+                    clearInterval(countdownInterval);
+                    init();
+                    return;
+                }
+
+                const daysEl = document.getElementById('days');
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+
+                if (daysEl) daysEl.textContent = time.days;
+                if (hoursEl) hoursEl.textContent = time.hours;
+                if (minutesEl) minutesEl.textContent = time.minutes;
+                if (secondsEl) secondsEl.textContent = time.seconds;
+            }, 1000);
+        }
+
+        async function changeZone(newZone) {
+            currentZone = newZone;
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="loader">
+                    <div class="loader-ring"></div>
+                    <p class="loader-text">Chargement...</p>
+                </div>
+            `;
+
+            vacationsData = await fetchVacations(newZone);
+            const vacationInfo = findCurrentOrNextVacation(vacationsData);
+            const upcoming = getUpcomingVacations(vacationsData);
+            render(newZone, vacationInfo, upcoming);
+        }
+
+        async function init() {
+            generateStars();
+
+            const app = document.getElementById('app');
+
+            if ('geolocation' in navigator) {
+                try {
+                    const position = await new Promise((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject, {
+                            enableHighAccuracy: false,
+                            timeout: 10000
+                        });
+                    });
+
+                    app.innerHTML = `
+                        <div class="loader">
+                            <div class="loader-ring"></div>
+                            <p class="loader-text">Identification de votre zone...</p>
+                        </div>
+                    `;
+
+                    const { latitude, longitude } = position.coords;
+                    const address = await reverseGeocode(latitude, longitude);
+                    currentZone = getZoneFromAddress(address);
+
+                } catch (error) {
+                    console.log('Géolocalisation non disponible, utilisation de la zone par défaut');
+                }
+            }
+
+            app.innerHTML = `
+                <div class="loader">
+                    <div class="loader-ring"></div>
+                    <p class="loader-text">Récupération du calendrier...</p>
+                </div>
+            `;
+
+            vacationsData = await fetchVacations(currentZone);
+            const vacationInfo = findCurrentOrNextVacation(vacationsData);
+            const upcoming = getUpcomingVacations(vacationsData);
+            render(currentZone, vacationInfo, upcoming);
+        }
+
+        init();
+    </script>
+</body>
+</html>
